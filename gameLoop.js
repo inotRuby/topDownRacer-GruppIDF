@@ -45,6 +45,9 @@ class GameEngine {
         this.ctx.fillStyle = obj.color;
         this.ctx.fillRect(obj.x,obj.y,obj.width,obj.height);
     }
+    start(){
+        requestAnimationFrame(() => this.gameLoop());
+    }
     gameLoop(){
         //1. handle input
         //2. update all objects
@@ -58,8 +61,7 @@ class GameEngine {
         requestAnimationFrame(() => this.gameLoop());
     }
 }
-const test = new GameEngine("canvas",20,30,20)
-//height="400" width="600"
-test.drawGrid();
-console.log(test.gridLayout);
-
+window.onload = () => {
+    const game = new GameEngine("canvas",20,30,20);
+    game.start();
+}
