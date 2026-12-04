@@ -24,13 +24,17 @@ class GameEngine {
             this.keyList[e.key] = false;
         })
     }
-    drawGrid() {
+    createGrid() {
         for (let r = 0; r < this.rows; r++) {
             this.gridLayout[r] = [];
             for (let c = 0; c < this.cols; c++) {
                 this.gridLayout[r][c] = 0;
             }
         }
+       this.drawGrid();
+       
+    }
+    drawGrid(){
         for (let r = 0; r < this.rows; r++) {
             for (let c = 0; c < this.cols; c++) {
                 let x = c * this.cell_size;
@@ -54,6 +58,7 @@ class GameEngine {
         //3. clear screen
         this.ctx.clearRect(0,0, this.canvas.width, this.canvas.height)
         //4. redraw everything
+        this.drawGrid();
         for(let obj of this.objectList){
             this.drawObject(obj);
         }
