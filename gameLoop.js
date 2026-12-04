@@ -8,7 +8,8 @@ class GameEngine {
 
         this.gridLayout = [];
 
-        //this.player = new this.player(); 
+        this.player = new Player(); 
+        this.objectList.push(this.player);
 
         this.rows = rows;
         this.cols = cols;
@@ -53,6 +54,9 @@ class GameEngine {
         requestAnimationFrame(() => this.gameLoop());
     }
     gameLoop(){
+
+        this.player.hanteraStyrning(this.keyList);
+        this.player.uppdatera();
         //1. handle input
         //2. update all objects
         //3. clear screen
@@ -60,7 +64,7 @@ class GameEngine {
         //4. redraw everything
         this.drawGrid();
         for(let obj of this.objectList){
-            this.drawObject(obj);
+            obj.rita(this.ctx);
         }
         //5. request next frame
         requestAnimationFrame(() => this.gameLoop());
