@@ -63,7 +63,14 @@ class GameEngine {
         this.ctx.clearRect(0,0, this.canvas.width, this.canvas.height)
         //4. redraw everything
         this.drawGrid();
-        for(let obj of this.objectList){
+
+        for (const cp of checkpoints) {
+            if (cp.level === 1) {
+                check(cp);
+            }
+        }
+
+        for (const obj of this.objectList) {
             obj.rita(this.ctx);
         }
         //5. request next frame
