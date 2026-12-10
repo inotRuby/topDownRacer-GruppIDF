@@ -1,14 +1,13 @@
 class Player {
-    constructor(x, y, width, height, speed, color) {
-        // här behövs ingenting ändras om inte fler stats behövs
+    constructor(x = 300, y = 200, width = 40, height = 20, speed = 3, color = "#e63946") {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.speed = speed;
         this.color = color;
-        this.vx = 0;
-        this.vy = 0;
+        this.angle = 0;
+        this.fart = 0;
     }
 
     hanteraStyrning(keyLista) {
