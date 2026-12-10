@@ -30,18 +30,51 @@ class GameEngine {
             this.gridLayout[r] = [];
             for (let c = 0; c < this.cols; c++) {
                 this.gridLayout[r][c] = 0;
+                if (c >= 6 && c <= 23 && r >= 9 && r <= 13 ||
+                    c == 0 ||
+                    c == this.cols - 1 ||
+                    r == 0 ||
+                    r == this.rows - 1 ||
+                    c >= 6 && c <= 7 && r >= 5 && r <= 8 ||
+                    c >= 22 && c <= 23 && r >= 5 && r <= 8 ||
+                    c >= 14 && c <= 15 && r >= 1 && r <= 4) {
+                    this.gridLayout[r][c] = 1;
+                }
+                if (c >= 24 && c <= 28 && r >= 10 && r <= 11 ||
+                    c >= 14 && c <= 15 && r >= 5 && r <= 8 ||
+                    c >= 1 && c <= 5 && r >= 10 && r <= 11) {
+                    this.gridLayout[r][c] = 2;
+                }
+                if (c <= 14 && c >= 13 && r >= 14 && r <= 18) {
+                    this.gridLayout[r][c] = 3;
+                }
             }
         }
        this.drawGrid();
        
     }
     drawGrid(){
+        // 0 = track || 1 = obstacle(collide)
+        // 2 = checkpoint(check if player drove over) || 3 = finish line
         for (let r = 0; r < this.rows; r++) {
             for (let c = 0; c < this.cols; c++) {
                 let x = c * this.cell_size;
                 let y = r * this.cell_size;
+                if (this.gridLayout[r][c] == 0) {
+                    this.ctx.fillStyle = "white";
+                }
+                else if (this.gridLayout[r][c] == 1) {
+                    this.ctx.fillStyle = "darkgrey";
+                }
+                else if (this.gridLayout[r][c] == 2) {
+                    this.ctx.fillStyle = "lightgreen";
+                }
+                else if (this.gridLayout[r][c] == 3) {
+                    this.ctx.fillStyle = "green";
+                }
                 this.ctx.strokeStyle = "#cccccc";
-                this.ctx.strokeRect(x,y,this.cell_size,this.cell_size);
+                this.ctx.strokeRect(x, y, this.cell_size, this.cell_size);
+                this.ctx.fillRect(x, y, this.cell_size, this.cell_size);
                 
             }
         }
@@ -51,6 +84,8 @@ class GameEngine {
         this.ctx.fillRect(obj.x,obj.y,obj.width,obj.height);
     }
     start(){
+        this.createGrid();
+        console.log(this.player.x)
         requestAnimationFrame(() => this.gameLoop());
     }
     gameLoop(){

@@ -1,5 +1,5 @@
 class Player {
-    constructor(x = 300, y = 200, width = 40, height = 20, speed = 3, color = "#e63946") {
+    constructor(x = 300, y = 350, width = 40, height = 20, speed = 3, color = "#e63946") {
         this.x = x;
         this.y = y;
         this.width = width;
